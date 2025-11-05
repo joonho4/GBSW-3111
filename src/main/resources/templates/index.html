@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>온라인 마음의 편지</title>
+</head>
+<body>
+<section>
+    <div class="d-flex align-items-center mb-3">
+        <h1 class="h4 mb-0">최근 편지</h1>
+        <a class="btn btn-sm btn-primary ms-auto" th:href="@{/letters/new}">새 편지</a>
+    </div>
+    <div th:if="${param.submitted}" class="alert alert-success">제출되었습니다.</div>
+    <div class="list-group">
+        <a th:each="l : ${letters}" th:href="@{'/admin/' + ${l.id}}" class="list-group-item list-group-item-action">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1" th:text="${l.title}">제목</h5>
+                <small th:text="${#temporals.format(l.createdAt, 'yyyy-MM-dd HH:mm')}">시간</small>
+            </div>
+            <small th:text="${l.anonymous} ? '익명' : (l.authorName != null ? l.authorName : '기명')">작성자</small>
+            <span class="badge text-bg-secondary ms-2" th:text="${l.status}">상태</span>
+        </a>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- 호출자가 넘긴 <title>을 그대로 꽂기 -->
+    <title th:replace="${title}">온라인 마음의 편지</title>
+
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">마음의 편지</a>
+        <div class="ms-auto">
+            <a class="btn btn-outline-light me-2" th:href="@{/letters/new}">편지 작성</a>
+            <a class="btn btn-outline-light" th:href="@{/admin}">관리자</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    <!-- 호출자가 넘긴 <section>을 꽂기 -->
+    <th:block th:replace="${content}">콘텐츠가 없습니다.</th:block>
+</main>
+
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

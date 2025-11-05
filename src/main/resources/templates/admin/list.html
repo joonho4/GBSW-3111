@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>관리자 - 접수 목록</title>
+</head>
+<body>
+<section>
+    <h1 class="h4 mb-3">접수된 편지</h1>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+            <tr>
+                <th>#</th><th>제목</th><th>작성</th><th>상태</th><th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="l, i : ${letters}">
+                <td th:text="${i.index + 1}">1</td>
+                <td>
+                    <a th:href="@{'/admin/' + ${l.id}}" th:text="${l.title}">제목</a>
+                    <div class="small text-muted" th:text="${l.anonymous} ? '익명' : (l.authorName != null ? l.authorName : '기명')"></div>
+                </td>
+                <td th:text="${#temporals.format(l.createdAt, 'yyyy-MM-dd HH:mm')}">시간</td>
+                <td><span class="badge text-bg-secondary" th:text="${l.status}">SUBMITTED</span></td>
+                <td><a class="btn btn-sm btn-outline-secondary" th:href="@{'/admin/' + ${l.id}}">관리</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

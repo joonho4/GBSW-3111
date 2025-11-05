@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>관리자 - 상세</title>
+</head>
+<body>
+<section class="col-lg-8 mx-auto">
+    <a class="btn btn-link" th:href="@{/admin}">← 목록</a>
+    <h1 class="h4 mb-3" th:text="${letter.title}">제목</h1>
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="mb-2">
+                <span class="me-2">작성자:</span>
+                <strong th:text="${letter.anonymous} ? '익명' : (letter.authorName != null ? letter.authorName : '기명')"></strong>
+            </div>
+            <div class="mb-2 small text-muted" th:text="${#temporals.format(letter.createdAt, 'yyyy-MM-dd HH:mm')}">시간</div>
+            <p class="mb-0" th:text="${letter.content}">내용</p>
+        </div>
+    </div>
+    <form th:action="@{'/admin/' + ${letter.id} + '/status'}" method="post" class="d-flex gap-2">
+        <select class="form-select w-auto" name="status">
+            <option th:each="s : ${T(school.hearts.domain.Letter.Status).values()}" th:value="${s}" th:text="${s}"></option>
+        </select>
+        <button class="btn btn-primary">상태 변경</button>
+    </form>
+</section>
+</body>
+</html>
